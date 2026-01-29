@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+dist/
+build/
+*.egg-info/
+data/
+experiments/*.csv
+experiments/*.json
+.DS_Store
+
+!experiments/corruption_sanity_summary.json

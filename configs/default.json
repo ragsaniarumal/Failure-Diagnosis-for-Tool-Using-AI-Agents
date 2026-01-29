@@ -1,0 +1,17 @@
+{
+  "repeat_window": 4,
+  "repeat_threshold": 3,
+  "tool_error_terms": [
+    "error",
+    "exception",
+    "invalid",
+    "not found",
+    "failed",
+    "denied"
+  ],
+  "max_steps_markers": [
+    "max_steps",
+    "max steps",
+    "step limit"
+  ]
+}
