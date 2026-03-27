@@ -1,0 +1,161 @@
+[
+  {
+    "task_id": "example_pass",
+    "reward": 1.0,
+    "termination_reason": "user_stop",
+    "reward_components": {
+      "db": 1.0,
+      "communicate": 1.0
+    },
+    "tool_call_count": 2,
+    "diagnosis": {
+      "primary": "pass",
+      "confidence": 0.98,
+      "labels": [
+        "pass"
+      ],
+      "evidence": [
+        "reference actions exist, but ACTION is not in reward_basis; they should not be diagnosed as mandatory by themselves"
+      ],
+      "unresolved_reward_components": []
+    },
+    "repair_plan": {
+      "diagnosis": "pass",
+      "objective": "No repair is required.",
+      "actions": [
+        "Preserve the successful trajectory."
+      ],
+      "retry_instruction": "No retry needed; the trajectory passed the available checks.",
+      "unsafe_assumptions_to_avoid": [
+        "Do not assume evaluation_criteria.actions is a mandatory checklist unless ACTION gates reward.",
+        "Do not repeat a failed tool call without changing the cause of failure.",
+        "Do not undo successful environment changes unless evidence shows they are wrong."
+      ]
+    },
+    "source_file": "/mnt/data/agentdoctor/examples/results_sample.json"
+  },
+  {
+    "task_id": "example_tool_error",
+    "reward": 0.0,
+    "termination_reason": "user_stop",
+    "reward_components": {
+      "db": 1.0,
+      "communicate": 1.0
+    },
+    "tool_call_count": 2,
+    "diagnosis": {
+      "primary": "tool_error",
+      "confidence": 0.95,
+      "labels": [
+        "tool_error",
+        "unsuccessful_user_stop"
+      ],
+      "evidence": [
+        "tool result at message 6 contains an error signal: Error: invalid account identifier",
+        "trajectory ended with user stop while final reward was 0",
+        "reference actions exist, but ACTION is not in reward_basis; they should not be diagnosed as mandatory by themselves"
+      ],
+      "unresolved_reward_components": []
+    },
+    "repair_plan": {
+      "diagnosis": "tool_error",
+      "objective": "Recover from the failed tool interaction without repeating the same invalid call.",
+      "actions": [
+        "Return to the last successful tool result.",
+        "Read the failed tool response and identify the rejected/missing argument.",
+        "Change the tool arguments or choose the correct tool before retrying.",
+        "Do not issue the identical failing tool signature again."
+      ],
+      "retry_instruction": "Retry the unresolved user goal from the last successful state. Use the tool error as feedback, correct the failed call, and avoid repeating the identical invalid call.",
+      "unsafe_assumptions_to_avoid": [
+        "Do not assume evaluation_criteria.actions is a mandatory checklist unless ACTION gates reward.",
+        "Do not repeat a failed tool call without changing the cause of failure.",
+        "Do not undo successful environment changes unless evidence shows they are wrong."
+      ]
+    },
+    "source_file": "/mnt/data/agentdoctor/examples/results_sample.json"
+  },
+  {
+    "task_id": "example_loop",
+    "reward": 0.0,
+    "termination_reason": "user_stop",
+    "reward_components": {
+      "db": 1.0,
+      "communicate": 1.0
+    },
+    "tool_call_count": 5,
+    "diagnosis": {
+      "primary": "repeated_tool_loop",
+      "confidence": 0.95,
+      "labels": [
+        "repeated_tool_loop",
+        "unsuccessful_user_stop"
+      ],
+      "evidence": [
+        "tool call lookup_record with the same arguments appears 4 times",
+        "trajectory ended with user stop while final reward was 0",
+        "reference actions exist, but ACTION is not in reward_basis; they should not be diagnosed as mandatory by themselves"
+      ],
+      "unresolved_reward_components": []
+    },
+    "repair_plan": {
+      "diagnosis": "repeated_tool_loop",
+      "objective": "Break the repeated tool-call loop and re-plan around the unresolved goal.",
+      "actions": [
+        "Suppress the repeated tool signature.",
+        "Summarize what has already been established from previous tool results.",
+        "Identify the next unresolved subgoal instead of calling the same tool again.",
+        "Terminate or ask for missing information if no new action can make progress."
+      ],
+      "retry_instruction": "Do not repeat previously completed tool calls. Re-plan from the latest successful state and take only an action that can change the unresolved state.",
+      "unsafe_assumptions_to_avoid": [
+        "Do not assume evaluation_criteria.actions is a mandatory checklist unless ACTION gates reward.",
+        "Do not repeat a failed tool call without changing the cause of failure.",
+        "Do not undo successful environment changes unless evidence shows they are wrong."
+      ]
+    },
+    "source_file": "/mnt/data/agentdoctor/examples/results_sample.json"
+  },
+  {
+    "task_id": "example_communication",
+    "reward": 0.0,
+    "termination_reason": "user_stop",
+    "reward_components": {
+      "db": 1.0,
+      "communicate": 0.0
+    },
+    "tool_call_count": 2,
+    "diagnosis": {
+      "primary": "missing_required_communication",
+      "confidence": 0.95,
+      "labels": [
+        "missing_required_communication",
+        "unsuccessful_user_stop"
+      ],
+      "evidence": [
+        "COMMUNICATE reward component is 0",
+        "trajectory ended with user stop while final reward was 0",
+        "reference actions exist, but ACTION is not in reward_basis; they should not be diagnosed as mandatory by themselves"
+      ],
+      "unresolved_reward_components": [
+        "communicate"
+      ]
+    },
+    "repair_plan": {
+      "diagnosis": "missing_required_communication",
+      "objective": "Provide the information required by the communication criterion.",
+      "actions": [
+        "Keep successful environment changes intact.",
+        "Identify the user-facing information that still needs to be stated.",
+        "Send a concise final response containing that information before termination."
+      ],
+      "retry_instruction": "The environment work may already be correct. Before ending, explicitly communicate every required user-facing fact that remains missing.",
+      "unsafe_assumptions_to_avoid": [
+        "Do not assume evaluation_criteria.actions is a mandatory checklist unless ACTION gates reward.",
+        "Do not repeat a failed tool call without changing the cause of failure.",
+        "Do not undo successful environment changes unless evidence shows they are wrong."
+      ]
+    },
+    "source_file": "/mnt/data/agentdoctor/examples/results_sample.json"
+  }
+]

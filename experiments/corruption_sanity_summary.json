@@ -1,0 +1,49 @@
+{
+  "examples": 120,
+  "top1_diagnosis_accuracy": 1.0,
+  "classes": 8,
+  "per_class": [
+    {
+      "expected": "db_state_mismatch",
+      "accuracy": 1.0,
+      "count": 15
+    },
+    {
+      "expected": "missing_required_communication",
+      "accuracy": 1.0,
+      "count": 15
+    },
+    {
+      "expected": "no_tool_action_on_db_failure",
+      "accuracy": 1.0,
+      "count": 15
+    },
+    {
+      "expected": "pass",
+      "accuracy": 1.0,
+      "count": 15
+    },
+    {
+      "expected": "repeated_tool_loop",
+      "accuracy": 1.0,
+      "count": 15
+    },
+    {
+      "expected": "required_action_missing",
+      "accuracy": 1.0,
+      "count": 15
+    },
+    {
+      "expected": "step_limit",
+      "accuracy": 1.0,
+      "count": 15
+    },
+    {
+      "expected": "tool_error",
+      "accuracy": 1.0,
+      "count": 15
+    }
+  ],
+  "mistakes": [],
+  "note": "This benchmark uses deliberately corrupted synthetic trajectories. It validates the rule engine, not real-world agent failure prevalence."
+}
