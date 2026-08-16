@@ -1,4 +1,4 @@
-# AgentDoctor
+# AgentDoctor - Failure Diagnosis for Tool-Using AI Agents
 
 **Structured failure diagnosis and targeted retry planning for tool-using AI agents**
 
